@@ -78,3 +78,16 @@ class Strategy300MA(BaseStrategy):
         data["signal"] = signals
         return data
 
+
+class Strategy50MA(Strategy300MA):
+    """50-Period Moving Average Breakout Strategy."""
+
+    name = "50 MA"
+    description = (
+        "Break above 50 MA -> wait for bullish candle -> Buy on break of its high, "
+        "SL at its low, exit on 50 MA retest."
+    )
+
+    def __init__(self):
+        super().__init__(period=50)
+
