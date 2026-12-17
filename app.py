@@ -110,6 +110,16 @@ if "ma_300" in plot_df.columns:
             name="300 MA",
         )
     )
+if "ma_50" in plot_df.columns:
+    fig_candle.add_trace(
+        go.Scatter(
+            x=plot_df.index,
+            y=plot_df["ma_50"],
+            mode="lines",
+            line=dict(color="cyan", width=1.5),
+            name="50 MA",
+        )
+    )
 
 if not res["trades"].empty:
     trades_df = res["trades"]

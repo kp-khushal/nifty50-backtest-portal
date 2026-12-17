@@ -17,6 +17,7 @@ class Strategy300MA(BaseStrategy):
     def generate_signals(self, df: pd.DataFrame) -> pd.DataFrame:
         data = df.copy()
         data["ma_300"] = data["close"].rolling(window=self.period).mean()
+        data["ma_50"] = data["close"].rolling(window=50).mean()
 
         signals = [0] * len(data)
         in_position = False
